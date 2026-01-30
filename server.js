@@ -10,6 +10,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
+// When running behind a proxy (like Render), trust the first proxy so
+// secure cookies and redirect detection work correctly.
+if (isProduction) {
+  app.set('trust proxy', 1);
+}
+
 // Initialize database
 const db = new sqlite3.Database('portal.db', (err) => {
   if (err) {
