@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1>Assignment Portal</h1>
+      <div class="nav-right">
+        <span>Welcome, <%= fullName %> (Teacher)</span>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container">
+    <div class="dashboard">
+      <h2>Student Submissions</h2>
+      
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3><%= totalStudents %></h3>
+          <p>Total Students</p>
+        </div>
+        <div class="stat-card stat-success">
+          <h3><%= studentsSubmitted %></h3>
+          <p>Submitted</p>
+        </div>
+        <div class="stat-card stat-warning">
+          <h3><%= studentsNotSubmitted %></h3>
+          <p>Not Submitted</p>
+        </div>
+      </div>
+      
+      <% if (assignments.length === 0) { %>
+        <p class="text-muted">No assignments submitted yet.</p>
+      <% } else { %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Username</th>
+              <th>File Name</th>
+              <th>Upload Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% assignments.forEach(assignment => { %>
+              <tr>
+                <td><%= assignment.student_name %></td>
+                <td><%= assignment.username %></td>
+                <td><%= assignment.original_name %></td>
+                <td><%= new Date(assignment.upload_date).toLocaleString() %></td>
+                <td>
+                  <a href="/teacher/download/<%= assignment.id %>" class="btn btn-small">Download</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
